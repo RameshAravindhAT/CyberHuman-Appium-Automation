@@ -35,7 +35,7 @@
 <a href="#"><span class="badge badge-primary">Mobile Test Execution Report</span></a>
 </li>
 <li class="m-r-10">
-<a href="#"><span class="badge badge-primary">06-Nov-2025 17:16:50</span></a>
+<a href="#"><span class="badge badge-primary">15-Dec-2025 12:15:33</span></a>
 </li>
 </ul>
 </div>
@@ -45,6 +45,11 @@
 <li class="nav-item dropdown" onclick="toggleView('test-view')">
 <a id="nav-test" class="dropdown-toggle" href="#">
 <span class="ico"><i class="fa fa-list"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('exception-view')">
+<a id="nav-exception" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bug"></i></span>
 </a>
 </li>
 <li class="nav-item dropdown" onclick="toggleView('category-view')">
@@ -103,7 +108,7 @@
           <div class="test-detail">
             <p class="name">Validate login with valid credentials</p>
             <p class="text-sm">
-              <span>5:17:00 PM</span> / <span>00:00:27:494</span>
+              <span>12:15:45 PM</span> / <span>00:00:10:126</span>
               <span class="badge fail-bg log float-right">Fail</span>
             </p>
           </div>
@@ -112,9 +117,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-fail">Validate login with valid credentials</h5>
-<span class='badge badge-success'>11.06.2025 5:17:00 PM</span>
-<span class='badge badge-danger'>11.06.2025 5:17:28 PM</span>
-<span class='badge badge-default'>00:00:27:494</span>
+<span class='badge badge-success'>12.15.2025 12:15:45 PM</span>
+<span class='badge badge-danger'>12.15.2025 12:15:55 PM</span>
+<span class='badge badge-default'>00:00:10:126</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -129,107 +134,101 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:03 PM</td>
+        <td>12:15:49 PM</td>
         <td>
           Enter the Email ramesh@navadhiti.com
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:07 PM</td>
+        <td>12:15:53 PM</td>
         <td>
           Enter the Password P@ssw0rd@321
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:08 PM</td>
+        <td>12:15:54 PM</td>
         <td>
           Click On Continue
         </td>
       </tr>
       <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:09 PM</td>
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>12:15:54 PM</td>
         <td>
-          Verify TwoFactor Header Displayed - Header is displayed
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:09 PM</td>
-        <td>
-          Verify MFA Question Displayed - MFA question text is displayed
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:10 PM</td>
-        <td>
-          Click On No - Clicked on NO
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:12 PM</td>
-        <td>
-          Verify LinkDevices Title Displayed - LINK DEVICES title is displayed
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:12 PM</td>
-        <td>
-          Verify Description Displayed - Description text is displayed
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:13 PM</td>
-        <td>
-          Click On Continue - Clicked on CONTINUE
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:15 PM</td>
-        <td>
-          Verify Daily Priority Page Displayed
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:15 PM</td>
-        <td>
-          Verify Current Date Time - ✅ Date matches: Thursday, November 6
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>5:17:17 PM</td>
-        <td>
-          Verify Session Based On Time - Session is correct: Evening Priority
+          <span class='badge white-text red'>✗ Test Failed: Validate Login Scenarios</span>
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log fail-bg">Fail</span></td>
-        <td>5:17:28 PM</td>
+        <td>12:15:54 PM</td>
         <td>
-          <span class='badge white-text red'>Verify User Name - Failed to verify username</span>
+          <span class='badge white-text red'>Error Message: Unresolved compilation problem: 
+	The method Click_On_WellBeingDashboard() is undefined for the type PG_000_DashboardModulePage
+</span>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>12:15:54 PM</td>
+        <td>
+          Test Duration: 9363 ms
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log fail-bg">Fail</span></td>
-        <td>5:17:28 PM</td>
+        <td>12:15:54 PM</td>
         <td>
-          <span class='badge white-text red'>Verify The Result - Expected message NOT displayed: success</span>
+          <textarea readonly class="code-block">java.lang.Error: Unresolved compilation problem: 
+	The method Click_On_WellBeingDashboard() is undefined for the type PG_000_DashboardModulePage
+
+	at pageObjectsAndroid.PG_002_SignInPage.Verify_The_Result(PG_002_SignInPage.java:226)
+	at testPackage.TC_002_SignIn.Validate_Login_Scenarios(TC_002_SignIn.java:33)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner$SuiteWorker.run(SuiteRunner.java:463)
+	at org.testng.internal.thread.ThreadUtil.lambda$execute$0(ThreadUtil.java:64)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:834)
+</textarea>
+          
         </td>
       </tr>
       <tr class="event-row">
-        <td><span class="badge log pass-bg">Pass</span></td>
-        <td>5:17:28 PM</td>
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>12:15:55 PM</td>
         <td>
-          <span class='badge white-text green'>✓ Test Passed Successfully</span>
+          <span class='badge white-text red'>Screenshot capture failed: Error: Error communicating with the remote browser. It may have died.
+Build info: version: '4.39.0', revision: '126f156aee'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '11.0.25'
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [673ab1c1-86d1-4ad0-bcd9-163900ce2534, screenshot []]
+Capabilities {appium:adbExecTimeout: 60000, appium:appActivity: com.houseofepigenetics.abch..., appium:appPackage: com.houseofepigenetics.abch..., appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {adbExecTimeout: 60000, appActivity: com.houseofepigenetics.abch..., appPackage: com.houseofepigenetics.abch..., automationName: UiAutomator2, deviceName: 1dc3d76f, ignoreHiddenApiPolicyError: true, noReset: true, platformName: ANDROID, platformVersion: 15}, appium:deviceApiLevel: 35, appium:deviceManufacturer: Xiaomi, appium:deviceModel: 24116RNC1I, appium:deviceName: 1dc3d76f, appium:deviceScreenDensity: 320, appium:deviceScreenSize: 720x1640, appium:deviceUDID: 1dc3d76f, appium:ignoreHiddenApiPolicyError: true, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:noReset: true, appium:pixelRatio: 2, appium:platformVersion: 15, appium:statBarHeight: 68, appium:takesScreenshot: true, appium:viewportRect: {height: 1572, left: 0, top: 68, width: 720}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}
+Session ID: 673ab1c1-86d1-4ad0-bcd9-163900ce2534</span>
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>12:15:55 PM</td>
+        <td>
+          ========== Test Failed: Validate Login Scenarios ==========
         </td>
       </tr>
   </tbody>
@@ -246,7 +245,56 @@
 </div>
 <div class="test-content-detail"><div class="detail-body"></div></div>
 </div></div>
-<div class="test-wrapper row view category-view attributes-view">
+<div class="test-wrapper row view exception-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Exception</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">1</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">java.lang.Error</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>java.lang.Error</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>12:15:45 PM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='1'>Validate login with valid credentials</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div><div class="test-wrapper row view category-view attributes-view">
 <div class="test-list">
 <div class="test-list-tools">
 <ul class="tools pull-left"><li><a href=""><span class="font-size-14">Category</span></a></li></ul>
@@ -278,7 +326,7 @@
 <tbody>
 <tr class="tag-test-status" status="fail">
 <td><span class="badge log fail-bg">Fail</span></td>
-<td>17:17:00 PM</td>
+<td>12:15:45 PM</td>
 <td>
 <a href="#" class="linked" test-id='1' id='1'>Validate login with valid credentials</a>
 </td>
@@ -327,7 +375,7 @@
 <tbody>
 <tr class="tag-test-status" status="fail">
 <td><span class="badge log fail-bg">Fail</span></td>
-<td>17:17:00 PM</td>
+<td>12:15:45 PM</td>
 <td>
 <a href="#" class="linked" test-id='1' id='1'>Validate login with valid credentials</a>
 </td>
@@ -349,13 +397,13 @@
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0">Started</p>
-<h3>06-Nov-2025 17:16:50</h3>
+<h3>15-Dec-2025 12:15:33</h3>
 </div></div>
 </div>
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0">Ended</p>
-<h3>06-Nov-2025 17:17:29</h3>
+<h3>15-Dec-2025 12:15:56</h3>
 </div></div>
 </div>
 <div class="col-md-3">
@@ -406,10 +454,10 @@
 </div>
 </div>
 <div class="card-footer">
-<div><small data-tooltip='6%'><b>1</b> events passed</small></div>
+<div><small data-tooltip='0%'><b>0</b> events passed</small></div>
 <div>
-<small data-tooltip='13%'><b>2</b> events failed,
-<b data-tooltip='%'>12</b> others
+<small data-tooltip='44%'><b>4</b> events failed,
+<b data-tooltip='%'>5</b> others
 </small>
 </div>
 </div>
@@ -425,7 +473,7 @@
 </div></div>
 <script>
 var timeline = {
-"Validate login with valid credentials":27.494
+"Validate login with valid credentials":10.126
 };
 </script>
 <div class="row">
@@ -484,7 +532,7 @@ var timeline = {
 </tr>
 <tr>
 <td>OS Version</td>
-<td>14</td>
+<td>15</td>
 </tr>
 <tr>
 <td>Framework</td>
@@ -524,11 +572,11 @@ warningGrandChild: 0,
 skipGrandChild: 0,
 infoGrandChild: 0,
 eventsCount: 5,
-passEvents: 1,
-failEvents: 2,
+passEvents: 0,
+failEvents: 4,
 warningEvents: 0,
 skipEvents: 0,
-infoEvents: 12
+infoEvents: 5
 };
 </script>        </div>
       </div>

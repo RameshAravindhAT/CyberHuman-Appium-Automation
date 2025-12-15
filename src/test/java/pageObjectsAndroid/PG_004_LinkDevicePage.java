@@ -27,8 +27,8 @@ public class PG_004_LinkDevicePage extends BaseClass {
     @AndroidFindBy(accessibility = "ULTRAHUMAN")
     public WebElement btnUltrahuman;
 
-    @AndroidFindBy(accessibility = "CONTINUE")
-    public WebElement btnContinue;
+    @AndroidFindBy(accessibility = "SKIP FOR NOW")
+    public WebElement btnSkipForNow;
 
     // ✅ Verify Title is displayed
     public PG_004_LinkDevicePage Verify_LinkDevices_Title_Displayed() {
@@ -47,15 +47,15 @@ public class PG_004_LinkDevicePage extends BaseClass {
     }
 
     // ✅ Verify Description is displayed
-    public PG_004_LinkDevicePage Verify_Description_Displayed() {
+    public PG_004_LinkDevicePage Verify_Tracke_Your_Description_Displayed() {
         String methodName = Thread.currentThread().getStackTrace()[1].getMethodName().replace("_", " ");
         try {
             if (txtTrackFitness.isDisplayed()) {
-                ExtentReportManager.info(methodName + " - Description text is displayed");
+                ExtentReportManager.info(methodName );
                 TestContext.getLogger().info(methodName);
             }
         } catch (Exception e) {
-            ExtentReportManager.fail(methodName + " - Description text NOT displayed");
+            ExtentReportManager.fail(methodName);
             TestContext.getLogger().error(methodName, e);
             throw new RuntimeException(e);
         }
@@ -77,15 +77,14 @@ public class PG_004_LinkDevicePage extends BaseClass {
         return this;
     }
 
-    // ✅ Click on CONTINUE button
-    public PG_004_LinkDevicePage Click_On_Continue() {
+    public PG_004_LinkDevicePage Click_On_SkipForNow() {
         String methodName = Thread.currentThread().getStackTrace()[1].getMethodName().replace("_", " ");
         try {
-            btnContinue.click();
-            ExtentReportManager.info(methodName + " - Clicked on CONTINUE");
+            btnSkipForNow.click();
+            ExtentReportManager.info(methodName + " - Clicked on SKIP FOR NOW");
             TestContext.getLogger().info(methodName);
         } catch (Exception e) {
-            ExtentReportManager.fail(methodName + " - Failed to click CONTINUE");
+            ExtentReportManager.fail(methodName + " - Failed to click SKIP FOR NOW");
             TestContext.getLogger().error(methodName, e);
             throw new RuntimeException(e);
         }

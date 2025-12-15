@@ -6,15 +6,12 @@ import java.util.Collections;
 import java.util.List;
 
 import org.openqa.selenium.Dimension;
-import org.openqa.selenium.Point;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.PointerInput;
 import org.openqa.selenium.interactions.Sequence;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
@@ -242,60 +239,108 @@ public PG_000_DashboardModulePage(WebDriver webDriver) {
     }
 
 
-    public PG_000_DashboardModulePage swipe_Up_WellBeing_Dashboard() {
-        String methodName = Thread.currentThread()
-                .getStackTrace()[1].getMethodName().replace("_", " ");
+//    public PG_000_DashboardModulePage swipe_Up_WellBeing_Dashboard() {
+//        String methodName = Thread.currentThread()
+//                .getStackTrace()[1].getMethodName().replace("_", " ");
+//
+//        try {
+//            // ---- Wait for bottom navigation tab to be visible -----------------------
+//            WebElement bottomNav = wellbeingDashboardDailyPrescriptionTab; // Your element
+//            new WebDriverWait(TestContext.getDriver(), Duration.ofSeconds(10))
+//                    .until(ExpectedConditions.visibilityOf(bottomNav));
+//
+//            // ---- Get coordinates (starting point = center of bottom tab) ------------
+//            Point loc = bottomNav.getLocation();
+//            Dimension sz = bottomNav.getSize();
+//            int startX = loc.getX() + sz.getWidth() / 2;
+//            int startY = loc.getY() + sz.getHeight() / 2;
+//
+//            // Swipe end point: 20% of the screen height from top
+//            int endY = (int) (TestContext.getDriver()
+//                    .manage().window().getSize().getHeight() * 0.20);
+//
+//            // ---- W3C Action: Swipe Up Gesture --------------------------------------
+//            PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+//            Sequence swipe = new Sequence(finger, 1);
+//
+//            // 1. Move finger to starting point instantly
+//            swipe.addAction(finger.createPointerMove(Duration.ZERO,
+//                    PointerInput.Origin.viewport(), startX, startY));
+//
+//            // 2. Finger touches down
+//            swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+//
+//            // 3. Hold at the same position (optional pause)
+//            swipe.addAction(finger.createPointerMove(Duration.ofMillis(800),
+//                    PointerInput.Origin.viewport(), startX, startY));
+//
+//            // 4. Move to swipe end position (swipe up)
+//            swipe.addAction(finger.createPointerMove(Duration.ofMillis(600),
+//                    PointerInput.Origin.viewport(), startX, endY));
+//
+//            // 5. Release finger
+//            swipe.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+//
+//            ((RemoteWebDriver) TestContext.getDriver()).perform(Collections.singletonList(swipe));
+//
+//            Thread.sleep(3000);
+//
+//            ExtentReportManager.info(methodName + " – Swipe Up from bottom navigation");
+//            TestContext.getLogger().info(methodName + " – Success");
+//
+//        } catch (Exception e) {
+//            ExtentReportManager.fail(methodName + " – Failed");
+//            TestContext.getLogger().error(methodName + " – Error", e);
+//            throw new RuntimeException("Swipe-up gesture failed", e);
+//        }
+//        return this;
+//    }
+
+    public PG_000_DashboardModulePage click_On_WellBeingDashboardMenu() {
+        String methodName = Thread.currentThread().getStackTrace()[1].getMethodName().replace("_", " ");
 
         try {
-            // ---- Wait for bottom navigation tab to be visible -----------------------
-            WebElement bottomNav = wellbeingDashboardDailyPrescriptionTab; // Your element
-            new WebDriverWait(TestContext.getDriver(), Duration.ofSeconds(10))
-                    .until(ExpectedConditions.visibilityOf(bottomNav));
+            // Get screen size
+            Dimension size = TestContext.getDriver().manage().window().getSize();
+            int startX = size.width / 2;
+            int startY = (int) (size.height * 0.8);
+            int endY = (int) (size.height * 0.2);
 
-            // ---- Get coordinates (starting point = center of bottom tab) ------------
-            Point loc = bottomNav.getLocation();
-            Dimension sz = bottomNav.getSize();
-            int startX = loc.getX() + sz.getWidth() / 2;
-            int startY = loc.getY() + sz.getHeight() / 2;
+            // Swipe until element is visible (basic retry loop)
+            int attempts = 0;
+            while (attempts < 5) {
+                try {
+                    if (wellbeingDashboardHomeTab.isDisplayed()) {
+                        break;
+                    }
+                } catch (Exception ignored) {
+                }
 
-            // Swipe end point: 20% of the screen height from top
-            int endY = (int) (TestContext.getDriver()
-                    .manage().window().getSize().getHeight() * 0.20);
+                // Perform swipe
+                PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+                Sequence swipe = new Sequence(finger, 1);
+                swipe.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), startX, startY));
+                swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+                swipe.addAction(finger.createPointerMove(Duration.ofMillis(800), PointerInput.Origin.viewport(), startX, endY));
+                swipe.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+                ((RemoteWebDriver) TestContext.getDriver()).perform(Collections.singletonList(swipe));
 
-            // ---- W3C Action: Swipe Up Gesture --------------------------------------
-            PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
-            Sequence swipe = new Sequence(finger, 1);
+                Thread.sleep(1000);
+                attempts++;
+            }
 
-            // 1. Move finger to starting point instantly
-            swipe.addAction(finger.createPointerMove(Duration.ZERO,
-                    PointerInput.Origin.viewport(), startX, startY));
+            // Click on the element
+            wellbeingDashboardHomeTab.click();
 
-            // 2. Finger touches down
-            swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
-
-            // 3. Hold at the same position (optional pause)
-            swipe.addAction(finger.createPointerMove(Duration.ofMillis(800),
-                    PointerInput.Origin.viewport(), startX, startY));
-
-            // 4. Move to swipe end position (swipe up)
-            swipe.addAction(finger.createPointerMove(Duration.ofMillis(600),
-                    PointerInput.Origin.viewport(), startX, endY));
-
-            // 5. Release finger
-            swipe.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
-
-            ((RemoteWebDriver) TestContext.getDriver()).perform(Collections.singletonList(swipe));
-
-            Thread.sleep(3000);
-
-            ExtentReportManager.info(methodName + " – Swipe Up from bottom navigation");
+            ExtentReportManager.info(methodName + " – Clicked on WellBeing Dashboard Module");
             TestContext.getLogger().info(methodName + " – Success");
 
         } catch (Exception e) {
-            ExtentReportManager.fail(methodName + " – Failed");
+            ExtentReportManager.fail(methodName + " – Failed to click on module");
             TestContext.getLogger().error(methodName + " – Error", e);
-            throw new RuntimeException("Swipe-up gesture failed", e);
+            throw new RuntimeException("Click on module failed", e);
         }
+
         return this;
     }
 

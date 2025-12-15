@@ -134,6 +134,7 @@ public class BaseClass {
             ExtentReportManager.info("Application Launched Successfully ");
 
 
+
             boolean useInstalledApp = Boolean.parseBoolean(properties.getProperty("android.useInstalledApp", "false"));
             if (useInstalledApp) {
                 options.setAppPackage(properties.getProperty("android.appPackage"));

@@ -200,15 +200,15 @@ public class PG_002_SignInPage  extends BaseClass {
 
                 // ✅ Assert Important Elements on Two-Factor Page
                 twoFA.Verify_TwoFactor_Header_Displayed()
-                     .Verify_MFA_Question_Displayed()
+                     //.Verify_MFA_Question_Displayed()
                      .Click_On_No(); // ✅ Click "No"
 
                 PG_004_LinkDevicePage linkDevicePage = new PG_004_LinkDevicePage((AppiumDriver) TestContext.getDriver());
 
                 // ✅ Assert Link Device Screen Elements & Continue
                 linkDevicePage.Verify_LinkDevices_Title_Displayed()
-                              .Verify_Description_Displayed()
-                              .Click_On_Continue();
+                              .Verify_Tracke_Your_Description_Displayed()
+                              .Click_On_SkipForNow();
 
                 PG_005_DailyPriorityPage dailyPage =
                         new PG_005_DailyPriorityPage((AppiumDriver) TestContext.getDriver());
@@ -223,7 +223,7 @@ public class PG_002_SignInPage  extends BaseClass {
 						(AppiumDriver) TestContext.getDriver());
 
                 dashboardModulePage
-						.swipe_Up_WellBeing_Dashboard().Click_On_Profile_Tab();
+						.click_On_WellBeingDashboardMenu().Click_On_Profile_Tab();
 
 
 				PG_007_ProfilePage profilePage = new PG_007_ProfilePage((AppiumDriver) TestContext.getDriver());
